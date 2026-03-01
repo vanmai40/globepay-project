@@ -1,0 +1,17 @@
+models:
+  - name: stg_globepay_chargeback
+    description: >
+      Staged chargeback report from Globepay. One row per transaction.
+      Joins with stg_globepay__acceptance via external_ref.
+    columns:
+      - name: transaction_key
+        description: Unique transaction identifier. Primary key and join key.
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_globepay_acceptance')
+                field: transaction_key
+      - name: is_chargeback
+        description: TRUE if the transaction was later disputed.

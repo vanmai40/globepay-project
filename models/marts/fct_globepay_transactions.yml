@@ -1,0 +1,52 @@
+models:
+  - name: fct_globepay_transactions
+    description: >
+      Core fact table joining payment acceptance and chargeback data.
+      One row per payment attempt. Includes FX-converted amount in USD
+      and derived flags for accepted transactions.
+    columns:
+      - name: transaction_key
+        description: Unique transaction identifier. Primary key.
+        tests:
+          - unique
+          - not_null
+      - name: ref_id
+        description: Globepay internal reference ID.
+      - name: transaction_timestamp
+        description: Timestamp of the transaction.
+      - name: transaction_date
+        description: Date of the transaction.
+        tests:
+            - not_null
+      - name: transaction_status
+        description: Authorization result from the transaction.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ACCEPTED', 'DECLINED']
+      - name: transaction_type
+        description: to differentiate if the transaction is REFUND of PAYMENT
+      - name: is_accepted
+        description: Whether transaction accepted or declined.
+        tests:
+          - not_null
+      - name: is_cvv_provided
+        description: Whether CVV was submitted with the transaction.
+      - name: transaction_amount_local
+        description: Transaction amount in local currency.
+      - name: transaction_amount_usd
+        description: Converted transaction amount in USD.
+        tests:
+            - not_null
+      - name: country
+        description: country name.
+      - name: currency_code
+        description: Three-character ISO currency code.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['USD', 'GBP', 'EUR', 'MXN', 'CAD', 'SGD', 'AUD']
+      - name: currency_fx_rate
+        description: FX rate of local currency of transaction.
+      - name: is_chargeback
+        description: TRUE if the transaction was later disputed.

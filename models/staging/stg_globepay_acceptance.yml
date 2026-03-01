@@ -1,0 +1,36 @@
+models:
+  - name: stg_globepay_acceptance
+    description: >
+      Staged acceptance report from Globepay. One row per payment attempt.
+      Covers 2019-01-01 to 2019-06-30 across 6 countries. Constant columns (status, source)
+      from source have been dropped.
+    columns:
+      - name: transaction_key
+        description: Unique transaction identifier. Primary key.
+        tests:
+          - unique
+          - not_null
+      - name: ref_id
+        description: Globepay internal reference ID.
+      - name: transaction_timestamp
+        description: Timestamp of the transaction.
+      - name: transaction_status
+        description: Authorization result from the transaction.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ACCEPTED', 'DECLINED']
+      - name: transaction_amount_local
+        description: Transaction amount in local currency.
+      - name: transaction_type
+        description: to differentiate if the transaction is REFUND (transaction_amount_local is negative) or PAYMENT
+      - name: country_code
+        description: Two-character ISO country code.
+      - name: currency_code
+        description: Three-character ISO currency code.
+      - name: is_cvv_provided
+        description: Whether CVV was submitted with the transaction.
+      - name: currency_fx_rate
+        description: FX rate of local currency of transaction.
+      - name: fx_rates
+        description: FX rates at time of transaction as a JSON string, relative to USD.

@@ -1,0 +1,7 @@
+dbt_packages/
+dbt_internal_packages/
+logs/
+target/
+seeds/ # not pushed into guthib repo as CVS files are too large
+.DS_Store
+**/.DS_Store
